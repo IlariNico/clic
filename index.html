@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clic: aprendé a usar la compu jugando</title>
+<meta name="description" content="Juego para aprender a usar Windows paso a paso en un escritorio simulado: ventanas, archivos, carpetas, copiar y pegar, internet, correo y seguridad.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M10 4l30 22-13 2 7 13-6 3-7-13-9 9z' fill='%23E4572E' stroke='%2314304A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ================= INICIO ================= -->
+<div id="home" class="screen on">
+  <header class="hero">
+    <svg class="mts" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130 160 50l110 70L420 20l170 110 130-60 150 80L1010 40l190 100v60H0z" fill="#8FC3DE"/><path d="M0 160 220 100l230 60 260-70 220 70 270-50v90H0z" fill="#4F97BC"/><path d="M0 186q300-34 600-8t600-6v28H0z" fill="#fff"/></svg>
+    <div class="hero-in">
+      <div>
+        <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4l30 22-13 2 7 13-6 3-7-13-9 9z" fill="#E4572E" stroke="#14304A" stroke-width="3" stroke-linejoin="round"/></svg>Clic</div>
+        <h1>Dominá la compu, un clic a la vez</h1>
+        <p class="lead">Volvieron del viaje a Bariloche y te toca armar el anuario de 4°B. Con Carpi vas a ordenar todo el lío de archivos en un escritorio para practicar, sin miedo a romper nada.</p>
+        <div class="cta">
+          <button class="bigbtn" id="cta-main" data-go="continue">Empezar la primera lección</button>
+          <button class="ghost" data-go="practice">Práctica libre</button>
+        </div>
+        <div class="prog-pill" id="prog-pill"></div>
+        <p class="small-note">Se juega mejor en una compu, con mouse y teclado.</p>
+      </div>
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="story">
+      <div><b>Se parece a la compu de verdad</b><span>Escritorio, ventanas, carpetas, papelera, navegador y correo. Lo que hacés acá, lo hacés igual en Windows.</span></div>
+      <div><b>Carpi te acompaña</b><span>Te explica cada paso, te da pistas si te trabás y, si querés, te muestra cómo se hace.</span></div>
+      <div><b>Podés equivocarte tranquila</b><span>Nada se rompe: si algo sale mal, reiniciás el paso y probás de nuevo.</span></div>
+    </div>
+    <div id="mods"></div>
+    <div class="extras">
+      <button class="xcard" data-go="practice"><span class="ico" data-ic="pc"></span><span><h3>Práctica libre</h3><p>El escritorio completo para probar lo que quieras, con 12 retos.</p></span></button>
+      <button class="xcard" data-go="cheat"><span class="ico" data-ic="txt"></span><span><h3>Machete de la compu</h3><p>Atajos de teclado, tipos de archivo, dónde está cada cosa y qué hacer si algo falla.</p></span></button>
+    </div>
+    <footer class="ft">Clic es un simulador educativo independiente, sin relación con Microsoft. Los nombres, páginas y correos son inventados. Tu progreso se guarda en este navegador.</footer>
+  </main>
+</div>
+
+<!-- ================= LECCIÓN ================= -->
+<div id="play" class="screen">
+  <div class="phead">
+    <button data-go="home" aria-label="Volver al mapa">← <span class="bl">Mapa</span></button>
+    <div class="lt"></div><div class="sp"></div>
+    <div class="pbar" aria-hidden="true"><i></i></div>
+    <button data-x="vk" aria-label="Teclado en pantalla" title="Teclado en pantalla"><span data-ic="kbd"></span><span class="bl">Teclado</span></button>
+    <button data-go="cheat" aria-label="Machete"><span data-ic="props"></span><span class="bl">Machete</span></button>
+  </div>
+  <div class="pmain">
+    <div class="stage"><div class="oshost"><div id="osroot"></div></div><div class="vk" hidden></div></div>
+    <aside class="side">
+      <div class="t-scroll">
+        <div class="t-celi"><div class="celi-host"></div><div class="bubble"></div></div>
+        <div class="t-step"><span class="t-count"></span><span class="dots"></span></div>
+        <h2 class="t-title"></h2>
+        <div class="t-text"></div>
+        <div class="t-quiz"></div>
+        <div class="t-fb" aria-live="polite"></div>
+        <div class="t-hints"></div>
+        <details class="t-tip" open><summary>En tu compu</summary><div></div></details>
+      </div>
+      <div class="t-actions">
+        <div class="t-help">
+          <button class="tbtn" data-t="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.600 10.800c.600.500 1 1.200 1 2V16h5.200v-.200c0-.800.400-1.500 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl">Pista</span></button>
+          <button class="tbtn" data-t="show"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Mostrame dónde</button>
+          <button class="tbtn" data-t="demo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Mostrame cómo</button>
+          <button class="tbtn" data-t="reset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.200M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Reiniciar paso</button>
+        </div>
+        <button class="nextbtn" data-t="next">Siguiente</button>
+        <div class="waitnote"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/fs.js"></script>
+<script src="js/data.js"></script>
+<script src="js/os.js"></script>
+<script src="js/os-input.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/driver.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/tutor.js"></script>
+</body>
+</html>
